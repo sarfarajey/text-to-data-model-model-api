@@ -1,3 +1,28 @@
+/**
+ * Org Catalog for Models API System Prompt
+ * ----------------------------------------
+ * Purpose:
+ *   Build a compact, token‑friendly snapshot of the org schema to prime the model.
+ *   The catalog enables the model to select actual object/field names from your org
+ *   without hard‑coded lists in prompts.
+ *
+ * Contents per object:
+ *   - apiName          : String (e.g., "Case", "Opportunity", "Custom__c")
+ *   - fields[]         : Field API names (size‑controlled for token budget)
+ *   - parents[]        : "LookupField -> TargetObject" (first target for brevity)
+ *   - children[]       : "ChildRelationshipName -> ChildObject"
+ *
+ * Design Goals:
+ *   - Keep it small and deterministic to fit within token limits.
+ *   - Respect permissions: skip objects that are not accessible for the running user.
+ *
+ * Usage:
+ *   - Serialize the returned structure and append to the Models API system message.
+ *
+ * Performance:
+ *   - Schema.describe calls are cached at platform level; still keep loops tidy.
+ *   - If orgs are huge, add limits or category filters (e.g., Sales vs Service).
+ */
 public with sharing class SfMetaCatalogService {
     public class ObjInfo {
         public String apiName;

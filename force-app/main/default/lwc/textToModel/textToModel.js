@@ -1,3 +1,23 @@
+/**
+ * Text → Data Model (LWC Controller)
+ * ----------------------------------
+ * Purpose:
+ *   Send user text to Apex for resolution (Models API under the hood) and
+ *   bind STRICT JSON results (objects, fields, relations, overallNotes) to the UI.
+ *
+ * Responsibilities:
+ *   - Two-way bind textarea input
+ *   - Call Apex: resolveToModelJson({ inputText })
+ *   - Parse STRICT JSON; minimal repair for accidental ```json fences
+ *   - Bind objects[] and overallNotes for preview
+ *
+ * Error Handling:
+ *   - Keep UI errors terse; log details to console for dev triage.
+ *   - Consider adding toasts/spinners for production UX.
+ *
+ * Security:
+ *   - Never eval or execute returned content. Treat it as data, not code.
+ */
 import { LightningElement, track } from 'lwc';
 import resolveToModelJson from '@salesforce/apex/DataModelResolverService.resolveToModelJson';
 

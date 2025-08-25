@@ -1,3 +1,44 @@
+/**
+ * Text → Salesforce Data Model (Org‑Aware) via Models API
+ * ------------------------------------------------------
+ * Purpose:
+ *   Resolve free text into Salesforce objects, fields, and relationship paths
+ *   using the official Models API Apex classes (chat generations).
+ *
+ * How it works:
+ *   1) Builds a system message that embeds a compact org catalog (from Schema.describe),
+ *      so the model “knows” your real objects/fields without hard‑coded lists.
+ *   2) Sends the user text as the user message and calls
+ *      aiplatform.ModelsAPI.createChatGenerations(...).
+ *   3) Expects STRICT JSON (no prose) describing:
+ *        - objects[]: { objectApiName, fields[], relations[], confidence, rationale }
+ *        - overallNotes: string
+ *   4) Returns the raw JSON string to the LWC for parsing and preview.
+ *
+ * Scope:
+ *   - Supports multiple objects per request.
+ *   - Supports relation paths up to 5 levels (parents/children/siblings).
+ *
+ * Security & Safety:
+ *   - Do not trust model output blindly. Downstream code must validate
+ *     object/field names against Schema APIs before any DML.
+ *   - Avoid echoing raw model text into logs where it could include PII.
+ *
+ * Configuration:
+ *   - Model alias: set req.modelName to your org‑configured model (e.g., sfdc_ai__DefaultOpenAIGPT4OmniMini).
+ *   - Keep the org catalog compact to control tokens.
+ *
+ * Testing:
+ *   - Prefer dependency injection (DI) for the Models API client so tests can
+ *     inject a fake that returns canned responses (no callouts).
+ *   - Include tests for: valid JSON, fenced JSON (```json ... ```), empty generations.
+ *
+ * Operational Notes:
+ *   - If the model returns nothing, the method should still return a valid JSON envelope:
+ *       {"objects":[],"overallNotes":"No content generated"}
+ *   - This keeps the LWC resilient and avoids null checks everywhere.
+  */
+
 public with sharing class DataModelResolverService {
     public class ResolutionRequest { public String inputText; }
     public class FieldSel { public String fieldApiName; public String rationale; }

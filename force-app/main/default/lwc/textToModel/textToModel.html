@@ -1,3 +1,18 @@
+<!--
+  Text → Data Model (Preview UI)
+  Purpose:
+    Minimal UI to feed free text to Apex (which calls Models API),
+    then preview the model-chosen objects and selected fields.
+
+  UX Notes:
+    - Keep the UI intentionally simple for easy embedding on App/Home/Record pages.
+    - Replace <pre> blocks with lightning-datatable if you want richer formatting.
+    - Add spinners/toasts if used in production.
+
+  Security:
+    - Do not display raw model output without validation/sanitization
+      if exposing beyond internal users.
+-->
 <template>
   <lightning-card title="Text → Salesforce Data Model">
     <div class="slds-p-around_medium">
