@@ -71,7 +71,7 @@ Example strategy:
 This makes the test suite fast and deterministic while still validating parsing and logic.
 
 ## Resources
-- Blog post: [From Free Text to Salesforce Data Model with Models API](https://medium.com/your-handle/text-to-data-model)
+- Blog post: [From Free Text to Salesforce Data Model with Models API](https://medium.com/@sarfarajey/snippet-from-free-text-to-your-salesforce-data-model-c922f6f43730)
 - Salesforce Docs: [Access Models API with Apex](https://developer.salesforce.com/docs/einstein/genai/guide/access-models-api-with-apex.html)
 
 ## License
